@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="EVIQ is the product interface for EV Charging Infrastructure: Predict, Plan, Deploy - an India-focused EV intelligence platform for drivers and planners."
+  >
+  <meta name="theme-color" content="#081318">
+  <title>EV Charging Infrastructure: Predict, Plan, Deploy</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Three.js for ActiveTheory style 3D background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body data-page="home">
+  <div class="background-shell" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+    <div class="noise-vignette"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="EVIQ home">
+      <span class="brand-mark">EVIQ</span>
+      <span class="brand-copy">
+        <strong>EVIQ</strong>
+        <span>EV Charging Infrastructure: Predict, Plan, Deploy</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">Menu</button>
+
+    <nav class="topnav" id="topnav">
+      <a href="index.html" data-page-link="home">Home</a>
+      <a href="signals.html" data-page-link="signals">Signals</a>
+      <a href="explorer.html" data-page-link="explorer">Explorer</a>
+      <a href="planner.html" data-page-link="planner">Planner</a>
+      <a href="assistant.html" data-page-link="assistant">Assistant</a>
+      <a href="report.html" data-page-link="report">Report</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-cinematic">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">India-focused EV intelligence platform</p>
+          <h1 class="hero-title">Predict. Plan. Deploy. Build the EV layer India actually needs.</h1>
+          <p class="hero-lead">
+            EVIQ is the product interface for your academic project. It helps EV drivers discover charging and
+            service support today, and helps planners understand where infrastructure pressure is building next.
+          </p>
+          <div class="action-row">
+            <a class="button button-primary" href="planner.html">Open Planning Studio</a>
+            <a class="button button-secondary" href="explorer.html">Explore Driver Layer</a>
+            <button class="button button-secondary" id="install-app-button" type="button">Install app</button>
+          </div>
+          <div class="source-ribbon" id="hero-source-ribbon"></div>
+        </div>
+
+        <div class="cinema-panel reveal">
+          <div class="sequence-strip" aria-label="Predict plan deploy sequence">
+            <span class="sequence-word">Predict</span>
+            <span class="sequence-word">Plan</span>
+            <span class="sequence-word">Deploy</span>
+          </div>
+          <div class="pressure-stage" id="hero-pressure-stage" aria-hidden="true"></div>
+          <div class="cinema-footer">
+            <div class="cinema-note">
+              <span class="mini-label">Reality model</span>
+              <strong>Official releases + downloaded public data + model outputs</strong>
+            </div>
+            <div class="cinema-note">
+              <span class="mini-label">Base scope</span>
+              <strong>All-India state intelligence with pilot district and city depth</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Two customer surfaces</p>
+          <h2>One product, two decisions.</h2>
+          <p>
+            EVIQ is not positioned as another generic EV map. It has a driver surface for discovery and support,
+            and a planner surface for infrastructure pressure, forecasting, and deployment logic.
+          </p>
+        </div>
+
+        <div class="split-grid" id="audience-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Data architecture</p>
+          <h2>Every number belongs to a named layer.</h2>
+          <p>
+            The platform is structured so that official releases, public snapshots, model outputs, and future live
+            events are never mixed together without labels.
+          </p>
+        </div>
+
+        <div class="layer-grid" id="layer-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Coverage snapshot</p>
+          <h2>What the current MVP already covers.</h2>
+        </div>
+
+        <div class="metric-board" id="pilot-coverage-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container signal-columns">
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">Pressure ranking</p>
+            <h3>Where the public network is under the most stress.</h3>
+            <p>Calculated from official state charger supply and the scheduled planning demand layer.</p>
+          </div>
+          <div class="stack-list" id="home-pressure-list"></div>
+        </article>
+
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">Credibility strip</p>
+            <h3>What this build refuses to fake.</h3>
+            <p>The product is stronger when it is explicit about the current data boundaries.</p>
+          </div>
+          <div class="stack-list" id="home-credibility-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-copy">
+        <p class="eyebrow">EVIQ foundation</p>
+        <h2>Professional enough for review. Honest enough to trust.</h2>
+        <p>
+          The current build keeps the academic title, introduces a product-grade interface, and separates evidence,
+          planning, and future live operations into explicit layers.
+        </p>
+      </div>
+
+      <div class="footer-links" id="footer-source-links"></div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/webgl-background.js"></script>
+</body>
+</html>

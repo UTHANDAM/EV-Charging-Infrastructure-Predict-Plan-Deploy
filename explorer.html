@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081318">
+  <title>Explorer · EV Charging Infrastructure: Predict, Plan, Deploy</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="explorer">
+  <div class="background-shell" aria-hidden="true">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="noise-grid"></div>
+    <div class="noise-vignette"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="EVIQ home">
+      <span class="brand-mark">EVIQ</span>
+      <span class="brand-copy">
+        <strong>EVIQ</strong>
+        <span>EV Charging Infrastructure: Predict, Plan, Deploy</span>
+      </span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">Menu</button>
+    <nav class="topnav" id="topnav">
+      <a href="index.html" data-page-link="home">Home</a>
+      <a href="signals.html" data-page-link="signals">Signals</a>
+      <a href="explorer.html" data-page-link="explorer">Explorer</a>
+      <a href="planner.html" data-page-link="planner">Planner</a>
+      <a href="assistant.html" data-page-link="assistant">Assistant</a>
+      <a href="report.html" data-page-link="report">Report</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Driver explorer</p>
+          <h1 class="page-title">Charging and service discovery with explicit pilot precision labels.</h1>
+          <p>
+            The explorer mixes pilot charging records and pilot OEM service centers, with map handoff and source
+            labels. It does not pretend to have complete street-level coverage for every district in India.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container explorer-layout">
+        <aside class="panel sidebar reveal">
+          <div class="panel-head">
+            <p class="eyebrow">Filters</p>
+            <h3>Switch between charging sites and service centers.</h3>
+          </div>
+
+          <label class="field">
+            <span>Asset type</span>
+            <select id="explorer-asset">
+              <option value="stations">Charging sites</option>
+              <option value="service-centers">Service centers</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>State</span>
+            <select id="explorer-state">
+              <option value="all">All covered states</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>City</span>
+            <select id="explorer-city">
+              <option value="all">All covered cities</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Provider</span>
+            <select id="explorer-provider">
+              <option value="all">All providers</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Search</span>
+            <input class="text-input" id="explorer-search" type="text" placeholder="Search district, city, operator, or brand">
+          </label>
+
+          <div class="action-row compact-actions">
+            <button class="button button-primary" id="explorer-apply" type="button">Apply</button>
+            <button class="button button-secondary" id="explorer-reset" type="button">Reset</button>
+            <button class="button button-secondary" id="explorer-locate" type="button">Locate me</button>
+          </div>
+
+          <div class="coverage-note" id="explorer-coverage-note"></div>
+        </aside>
+
+        <div class="explorer-main">
+          <article class="panel reveal map-panel">
+            <div class="map-frame" id="explorer-map"></div>
+            <p class="panel-caption" id="explorer-map-caption"></p>
+          </article>
+
+          <article class="panel reveal">
+            <div class="panel-head">
+              <p class="eyebrow">Selection summary</p>
+              <h3>What the current filtered view actually represents.</h3>
+            </div>
+            <div class="metric-board compact-board" id="explorer-summary"></div>
+          </article>
+
+          <article class="panel reveal">
+            <div class="panel-head">
+              <p class="eyebrow">Visible results</p>
+              <h3>Open a result to inspect source, confidence, and navigation handoff.</h3>
+            </div>
+            <div class="result-list" id="explorer-results"></div>
+          </article>
+
+          <article class="panel reveal">
+            <div class="panel-head">
+              <p class="eyebrow">Precision note</p>
+              <h3>How to explain this page in a review or demo.</h3>
+            </div>
+            <div class="stack-list" id="explorer-precision"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-copy">
+        <p class="eyebrow">Driver layer</p>
+        <h2>Useful today, expandable tomorrow.</h2>
+        <p>
+          Charging discovery is only the first layer. EVIQ is designed to grow into service discovery, station health,
+          and SOS support without pretending those systems already exist.
+        </p>
+      </div>
+      <div class="footer-links" id="footer-source-links"></div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

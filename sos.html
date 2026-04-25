@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EVIQ SOS Emergency Network">
+  <meta name="theme-color" content="#ff2a2a">
+  <title>EVIQ - P2P Emergency Network</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body data-page="sos">
+  <div class="background-shell" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+    <div class="noise-vignette"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">EVIQ</span>
+      <span class="brand-copy">
+        <strong>EVIQ</strong>
+        <span>Emergency SOS Network</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html">Home</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="planner.html">Planner</a>
+      <a href="sos.html" class="active" style="color: var(--red);">SOS</a>
+    </nav>
+  </header>
+
+  <main class="sos-main">
+    <div class="container sos-container">
+      
+      <!-- Initial State -->
+      <div id="sos-initial" class="sos-panel reveal">
+        <div class="sos-warning-icon">⚠️</div>
+        <h1 class="page-title" style="color: var(--red);">Stranded?</h1>
+        <p class="hero-lead">Press the SOS button to instantly broadcast your location to the EVIQ Peer-to-Peer rescue grid and nearby verified service centers.</p>
+        
+        <button id="btn-trigger-sos" class="btn-massive-sos">
+          <span>BROADCAST SOS</span>
+        </button>
+        <p class="small-note">This will share your live GPS location with the community.</p>
+      </div>
+
+      <!-- Active State (Hidden Initially) -->
+      <div id="sos-active" class="sos-panel" style="display: none;">
+        <h2 style="color: var(--mint);">Broadcasting to EVIQ Grid...</h2>
+        
+        <div class="radar-container">
+          <div class="radar">
+            <div class="radar-sweep"></div>
+            <div class="radar-dot user-dot"></div>
+            <!-- Helper dots will be injected here via JS -->
+          </div>
+        </div>
+
+        <div class="status-feed" id="sos-status-feed">
+          <div class="status-item">
+            <span class="timestamp">00:00</span>
+            <span class="msg">Initializing geolocation...</span>
+          </div>
+        </div>
+        
+        <button id="btn-cancel-sos" class="button button-secondary" style="margin-top: 2rem;">Cancel Broadcast</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/webgl-background.js"></script>
+  <script type="module" src="js/sos-simulator.js"></script>
+</body>
+</html>

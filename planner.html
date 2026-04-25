@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081318">
+  <title>Planner · EV Charging Infrastructure</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body data-page="planner">
+  <div class="background-shell" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+    <div class="noise-vignette"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">EVIQ</span>
+      <span class="brand-copy">
+        <strong>EVIQ</strong>
+        <span>Agentic AI Planner</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html">Home</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="planner.html" class="active" style="color: var(--lime);">Planner</a>
+      <a href="sos.html">SOS</a>
+    </nav>
+  </header>
+
+  <main class="terminal-main">
+    <div class="container planner-terminal-layout">
+      <!-- Agent Terminal (Left) -->
+      <aside class="terminal-panel">
+        <div class="terminal-header">
+          <div class="mac-buttons">
+            <span class="mac-btn close"></span>
+            <span class="mac-btn minimize"></span>
+            <span class="mac-btn maximize"></span>
+          </div>
+          <span class="terminal-title">eviq-agent@langgraph:~</span>
+        </div>
+        <div class="terminal-body" id="terminal-output">
+          <div class="terminal-line">EVIQ Agentic Planning System v2.0 initialized.</div>
+          <div class="terminal-line">Connecting to VAHAN & EVyatra Data Streams... [OK]</div>
+          <div class="terminal-line">Ready for instructions.</div>
+        </div>
+        <div class="terminal-input-area">
+          <span class="prompt-symbol">❯</span>
+          <input type="text" id="agent-input" placeholder="e.g. Find the optimal location for a 50kW fast charger in Bangalore South..." autocomplete="off">
+        </div>
+      </aside>
+
+      <!-- Results/Map (Right) -->
+      <section class="results-panel">
+        <div class="panel-head">
+          <p class="eyebrow" style="color: var(--blue);">Output View</p>
+          <h3>Agent Recommendations</h3>
+        </div>
+        
+        <div id="agent-results" class="agent-results-empty">
+          <div class="loader-spinner" style="display: none;" id="agent-loader"></div>
+          <p id="agent-standby">Awaiting agent analysis...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/webgl-background.js"></script>
+  <script type="module" src="js/agent-simulator.js"></script>
+</body>
+</html>

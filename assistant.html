@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081318">
+  <title>Assistant · EV Charging Infrastructure: Predict, Plan, Deploy</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="assistant">
+  <div class="background-shell" aria-hidden="true">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="noise-grid"></div>
+    <div class="noise-vignette"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="EVIQ home">
+      <span class="brand-mark">EVIQ</span>
+      <span class="brand-copy">
+        <strong>EVIQ</strong>
+        <span>EV Charging Infrastructure: Predict, Plan, Deploy</span>
+      </span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">Menu</button>
+    <nav class="topnav" id="topnav">
+      <a href="index.html" data-page-link="home">Home</a>
+      <a href="signals.html" data-page-link="signals">Signals</a>
+      <a href="explorer.html" data-page-link="explorer">Explorer</a>
+      <a href="planner.html" data-page-link="planner">Planner</a>
+      <a href="assistant.html" data-page-link="assistant">Assistant</a>
+      <a href="report.html" data-page-link="report">Report</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Tool-using assistant</p>
+          <h1 class="page-title">This is a command surface with traceable tools, not a fake all-knowing EV AI.</h1>
+          <p>
+            The assistant can route pages, inspect pressure, explain data layers, and summarize explorer coverage.
+            It only responds from the datasets and planner logic already present in the product.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container assistant-layout">
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">Command console</p>
+            <h3>Type or speak a deterministic command.</h3>
+          </div>
+
+          <label class="field">
+            <span>Language</span>
+            <select id="assistant-language">
+              <option value="en-IN">English (India)</option>
+              <option value="hi-IN">Hindi</option>
+              <option value="ta-IN">Tamil</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Command</span>
+            <input class="text-input" id="assistant-input" type="text" placeholder="Try: show Delhi pressure">
+          </label>
+
+          <div class="example-pills" id="assistant-examples"></div>
+
+          <div class="action-row compact-actions">
+            <button class="button button-primary" id="assistant-run" type="button">Run command</button>
+            <button class="button button-secondary" id="assistant-voice" type="button">Use voice</button>
+          </div>
+        </article>
+
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">Response</p>
+            <h3>Assistant output</h3>
+          </div>
+          <div class="assistant-output" id="assistant-output"></div>
+        </article>
+
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">Audit trail</p>
+            <h3>Which tools were used.</h3>
+          </div>
+          <div class="audit-log" id="assistant-audit"></div>
+        </article>
+
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">Tool registry</p>
+            <h3>Current assistant capability boundary.</h3>
+          </div>
+          <div class="tool-grid" id="assistant-tools"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-copy">
+        <p class="eyebrow">Assistant boundary</p>
+        <h2>The assistant should sound limited when the system is limited.</h2>
+        <p>
+          EVIQ’s command layer is built to be trustworthy. It does not invent live station status, unsupported coverage,
+          or autonomous decision-making.
+        </p>
+      </div>
+      <div class="footer-links" id="footer-source-links"></div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081318">
+  <title>Signals · EV Charging Infrastructure: Predict, Plan, Deploy</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="signals">
+  <div class="background-shell" aria-hidden="true">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="noise-grid"></div>
+    <div class="noise-vignette"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="EVIQ home">
+      <span class="brand-mark">EVIQ</span>
+      <span class="brand-copy">
+        <strong>EVIQ</strong>
+        <span>EV Charging Infrastructure: Predict, Plan, Deploy</span>
+      </span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">Menu</button>
+    <nav class="topnav" id="topnav">
+      <a href="index.html" data-page-link="home">Home</a>
+      <a href="signals.html" data-page-link="signals">Signals</a>
+      <a href="explorer.html" data-page-link="explorer">Explorer</a>
+      <a href="planner.html" data-page-link="planner">Planner</a>
+      <a href="assistant.html" data-page-link="assistant">Assistant</a>
+      <a href="report.html" data-page-link="report">Report</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Official signal board</p>
+          <h1 class="page-title">National facts, policy references, and data limits with dates attached.</h1>
+          <p>
+            This page is intentionally strict. It highlights official releases, source links, state supply
+            annexures, and explicit limitations before any model output is shown elsewhere in the product.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="signal-grid" id="signals-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container signal-columns">
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">Policy references</p>
+            <h3>Government guidance and dated public references.</h3>
+          </div>
+          <div class="stack-list" id="policy-reference-list"></div>
+        </article>
+
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">Limitations</p>
+            <h3>Critical data boundaries you should state in every presentation.</h3>
+          </div>
+          <div class="stack-list" id="limitations-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container signal-columns">
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">State supply</p>
+            <h3>Official state and UT charger totals.</h3>
+            <p>These figures are tied to the PIB state annexure dated 16 December 2025.</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="state-supply-chart"></canvas>
+          </div>
+        </article>
+
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">Operator footprint</p>
+            <h3>Largest public and private CPO counts visible on BEE EVyatra.</h3>
+            <p>The chart uses a dated public snapshot, not a live operator API.</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="operator-chart"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <article class="panel reveal">
+          <div class="panel-head">
+            <p class="eyebrow">State appendix</p>
+            <h3>Top charger-supply states from the official annexure.</h3>
+          </div>
+          <div class="state-table" id="state-supply-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-copy">
+        <p class="eyebrow">Signal rule</p>
+        <h2>If the evidence layer is weak, the planning layer is weak.</h2>
+        <p>
+          EVIQ makes the signal layer visible so the rest of the product can stay disciplined about source honesty.
+        </p>
+      </div>
+      <div class="footer-links" id="footer-source-links"></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
